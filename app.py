@@ -26,7 +26,7 @@ brand = st.sidebar.radio(
     key="selected_brand",
 )
 
-st.sidebar.caption("版本：2026-12-02 修正版｜會員價自動帶入／查無資料可留白")
+st.sidebar.caption("版本：2026-12-02 分類修正版｜CLOUDY雲朵符號已校正")
 
 # 切換品牌時清除畫面暫存，避免把上一品牌的照片或輸出帶過來。
 if st.session_state.get("active_brand") != brand:
@@ -124,7 +124,8 @@ CATEGORY_PRODUCT_CODE = {
 }
 
 # CLOUDY 網店分類依官方後台名稱，畫面可校正完整路徑與符號。
-CLOUDY_SHOP_ONLINE_CATEGORY = "Cloudy☁ / 居家睡衣系列>全系列商品☁"
+CLOUDY_SHOP_ONLINE_CATEGORY = "Cloudy☁️ / 居家睡衣系列>全系列商品☁️"
+CLOUDY_SHOP_LEGACY_ONLINE_CATEGORY = "Cloudy☁ / 居家睡衣系列>全系列商品☁"
 CLOUDY_SHOP_POS_CATEGORIES = ("CLOUDY睡衣", "CLOUDY上衣", "CLOUDY下身", "CLOUDY內褲", "CLOUDY襪子", "CLOUDY小物")
 
 # AN SHOPLINE 匯入設定
@@ -2124,6 +2125,9 @@ if st.session_state.ocr_df is not None:
             shop_product_tag=st.text_input("商品管理標籤（本批輸入一次）",key=f"{brand}_shop_tag")
 
         if brand == "CLOUDY":
+            # 只遷移已知錯誤的舊預設值；保留使用者另填的其他分類路徑。
+            if st.session_state.get("CLOUDY_shop_online_category") == CLOUDY_SHOP_LEGACY_ONLINE_CATEGORY:
+                st.session_state["CLOUDY_shop_online_category"] = CLOUDY_SHOP_ONLINE_CATEGORY
             shop_online_category = st.text_input(
                 "CLOUDY 網店分類完整路徑（本批共用）", value=CLOUDY_SHOP_ONLINE_CATEGORY,
                 key="CLOUDY_shop_online_category",
