@@ -1,4 +1,75 @@
 {
-  "next_sequence": 1,
-  "assignments": {}
+  "next_sequence": 84,
+  "assignments": {
+    "981|小香風襪": {
+      "base8": "77620078",
+      "sequence": 78,
+      "category": "配件",
+      "category_code": "7",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "981",
+      "original": "小香風襪"
+    },
+    "981|小狗點點襪": {
+      "base8": "77620079",
+      "sequence": 79,
+      "category": "配件",
+      "category_code": "7",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "981",
+      "original": "小狗點點襪"
+    },
+    "981|愛心蝴蝶結襪": {
+      "base8": "77620080",
+      "sequence": 80,
+      "category": "配件",
+      "category_code": "7",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "981",
+      "original": "愛心蝴蝶結襪"
+    },
+    "981|小碎花襪": {
+      "base8": "77620081",
+      "sequence": 81,
+      "category": "配件",
+      "category_code": "7",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "981",
+      "original": "小碎花襪"
+    },
+    "981|復古蕾絲內褲": {
+      "base8": "77620082",
+      "sequence": 82,
+      "category": "配件",
+      "category_code": "7",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "981",
+      "original": "復古蕾絲內褲"
+    },
+    "981|純欲內褲": {
+      "base8": "77620083",
+      "sequence": 83,
+      "category": "配件",
+      "category_code": "7",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "981",
+      "original": "純欲內褲"
+    }
+  },
+  "next_sequence_by_category": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 84,
+    "8": 1
+  }
 }
