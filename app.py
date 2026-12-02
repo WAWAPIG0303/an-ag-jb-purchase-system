@@ -26,7 +26,7 @@ brand = st.sidebar.radio(
     key="selected_brand",
 )
 
-st.sidebar.caption("版本：2026-11-26｜CLOUDY＋AN分類更新")
+st.sidebar.caption("版本：2026-12-02 修正版｜會員價自動帶入／查無資料可留白")
 
 # 切換品牌時清除畫面暫存，避免把上一品牌的照片或輸出帶過來。
 if st.session_state.get("active_brand") != brand:
@@ -1430,10 +1430,18 @@ def create_shopline_workbook(df, code_by_key, color_map, classifications, suppli
         cost=safe_int(first.get("進價"), None)
         if price is None:
             raise ValueError(f"款式 {original} 沒有售價。")
-        vip_prices=SHOP_MEMBER_PRICES.get(price) or price_overrides.get(price)
-        if not vip_prices or any(safe_int(v,0)<=0 for v in vip_prices):
-            raise ValueError(f"售價 {price} 不在售價對照表，請先填寫 VIP／VVIP／SVIP 價格。")
-        vip,vvip,svip=map(int,vip_prices)
+        # 已有對照表自動帶入；查無資料才使用選填值，未填不補零。
+        supplied_prices = SHOP_MEMBER_PRICES.get(price) or price_overrides.get(price) or (None, None, None)
+        member_prices = []
+        for label, value in zip(("VIP", "VVIP", "SVIP"), supplied_prices):
+            if value is None or pd.isna(value) or str(value).strip() == "":
+                member_prices.append(None)
+                continue
+            member_price = safe_int(value, None)
+            if member_price is None or member_price <= 0:
+                raise ValueError(f"售價 {price} 的 {label} 價格請填正整數，或留白。")
+            member_prices.append(member_price)
+        vip, vvip, svip = member_prices
         first_variant=True
         for _,r in group.iterrows():
             color=normalize_color(r.get("顏色",""))
@@ -2152,18 +2160,18 @@ if st.session_state.ocr_df is not None:
                         key=f"AN_shop_class_pos_{n}_{vendor_code}_{original}"
                     )
                 shop_classifications[key] = {"online": online_choice, "pos": pos_choice}
-        missing_shop_prices=[]
+        shop_prices=[]
         for value in edited.get("售價",pd.Series(dtype=object)).tolist():
             price=safe_int(value,None)
-            if price is not None and price not in SHOP_MEMBER_PRICES and price not in missing_shop_prices:
-                missing_shop_prices.append(price)
-        if missing_shop_prices:
-            st.warning("以下售價不在 SHOP 售價表，請自行輸入會員價：")
-            for price in missing_shop_prices:
+            if price is not None and price not in SHOP_MEMBER_PRICES and price not in shop_prices:
+                shop_prices.append(price)
+        st.caption("VIP／VVIP／SVIP 售價：對照表有資料時自動帶入；以下查無資料的售價可手動選填，未填的欄位留白。")
+        if shop_prices:
+            for price in shop_prices:
                 pc1,pc2,pc3=st.columns(3)
-                with pc1: vip=st.number_input(f"售價 {price}｜VIP",min_value=0,step=1,key=f"{brand}_shop_vip_{price}")
-                with pc2: vvip=st.number_input(f"售價 {price}｜VVIP",min_value=0,step=1,key=f"{brand}_shop_vvip_{price}")
-                with pc3: svip=st.number_input(f"售價 {price}｜SVIP",min_value=0,step=1,key=f"{brand}_shop_svip_{price}")
+                with pc1: vip=st.number_input(f"售價 {price}｜VIP（選填）",min_value=1,value=None,step=1,placeholder="留白不帶入",key=f"{brand}_shop_vip_{price}")
+                with pc2: vvip=st.number_input(f"售價 {price}｜VVIP（選填）",min_value=1,value=None,step=1,placeholder="留白不帶入",key=f"{brand}_shop_vvip_{price}")
+                with pc3: svip=st.number_input(f"售價 {price}｜SVIP（選填）",min_value=1,value=None,step=1,placeholder="留白不帶入",key=f"{brand}_shop_svip_{price}")
                 shop_price_overrides[price]=(vip,vvip,svip)
 
     batch_categories = []
