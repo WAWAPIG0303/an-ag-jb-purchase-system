@@ -26,7 +26,7 @@ brand = st.sidebar.radio(
     key="selected_brand",
 )
 
-st.sidebar.caption("版本：2026-12-02｜CLOUDY父分類與供應商修正")
+st.sidebar.caption("版本：2026-12-04｜CLOUDY內褲9、襪子配件7")
 
 # 切換品牌時清除畫面暫存，避免把上一品牌的照片或輸出帶過來。
 if st.session_state.get("active_brand") != brand:
@@ -122,6 +122,10 @@ CATEGORY_PRODUCT_CODE = {
     "上衣":"1","短洋":"2","長洋":"3","褲子":"4",
     "裙子":"5","外套":"6","配件":"7","套裝":"8"
 }
+
+# CLOUDY 的商品代碼獨立於其他品牌；襪子與配件共用7碼流水號。
+CLOUDY_CATEGORY_PRODUCT_CODE = {**CATEGORY_PRODUCT_CODE, "襪子": "7", "內褲": "9"}
+ACTIVE_CATEGORY_PRODUCT_CODE = CLOUDY_CATEGORY_PRODUCT_CODE if brand == "CLOUDY" else CATEGORY_PRODUCT_CODE
 
 # CLOUDY 網店分類依官方後台名稱，畫面可校正完整路徑與符號。
 CLOUDY_SHOP_ONLINE_CATEGORY = "Cloudy☁️ / 居家睡衣系列"
@@ -650,20 +654,23 @@ def details_to_lines(details, y_tolerance=18):
 
 
 def normalize_category_candidate(value):
+    digit_range = "1-9" if brand == "CLOUDY" else "1-8"
     x = clean(value)
     replacements = {"S":"5", "B":"8", "I":"1", "L":"1", "Z":"2"}
     x = replacements.get(x, x)
-    m = re.search(r"[1-8]", x)
+    m = re.search(rf"[{digit_range}]", x)
     return m.group(0) if m else ""
 
 
 def extract_category_code_robust(all_text, details=None):
+    digit_range = "1-9" if brand == "CLOUDY" else "1-8"
+    zero_prefix = r"0?" if brand == "CLOUDY" else ""
     compact = compact_ocr_text(all_text)
     labels = ["類別", "分類", "品類", "類型"]
     label_alt = "|".join(map(re.escape, labels))
 
     # 標準數字
-    m = re.search(rf"(?:{label_alt})(?:代碼)?[:#\-]?([1-8])", compact, re.I)
+    m = re.search(rf"(?:{label_alt})(?:代碼)?[:#\-]?{zero_prefix}([{digit_range}])", compact, re.I)
     if m:
         return m.group(1)
 
@@ -692,9 +699,9 @@ def extract_category_code_robust(all_text, details=None):
 
     # fuzzy fallback
     for pat in [
-        r"(?:別|别)([1-8])",
+        rf"(?:別|别)([{digit_range}])",
         r"(?:別|别)([SBILZ])",
-        r"(?:類|类)[^\dSBILZ]{0,2}([1-8SBILZ])",
+        rf"(?:類|类)[^\dSBILZ]{{0,2}}([{digit_range}SBILZ])",
     ]:
         m = re.search(pat, compact, re.I)
         if m:
@@ -984,7 +991,7 @@ def build_cloudy_next_sequences(ledger):
         if re.fullmatch(r"7\d{7}", code):
             catcode = code[1]
             seq_map[catcode] = max(int(seq_map.get(catcode, 1)), int(code[4:8]) + 1)
-    for catcode in CATEGORY_PRODUCT_CODE.values():
+    for catcode in CLOUDY_CATEGORY_PRODUCT_CODE.values():
         seq_map.setdefault(str(catcode), 1)
     return seq_map
 
@@ -1003,12 +1010,19 @@ def assign_cloudy_codes(df, ledger, year, season_digit, seq_mode, manual_sequenc
     for (vendor_code, original), group in df.groupby(["廠商代碼", "原廠編號"], sort=False):
         key = f"{vendor_code}|{original}"
         old = working["assignments"].get(key)
+        category = str(group.iloc[0]["類別"]).strip()
+        catcode = str(CLOUDY_CATEGORY_PRODUCT_CODE.get(category, ""))
+        if not re.fullmatch(r"\d", catcode):
+            raise ValueError(f"類別「{category}」沒有對應的1碼商品代碼。")
+        old_code = str(old.get("base8", "")) if old else ""
+        if old and seq_mode != "manual" and old_code[1:2] != catcode:
+            raise ValueError(f"款式 {original} 的舊貨號 {old_code} 與目前類別「{category}」（第2碼{catcode}）不同。請選「逐款自行設定流水號」重新編碼。")
         if old and seq_mode != "manual":
             base = str(old["base8"])
             statuses.append(f"{original}：沿用 {base}")
         else:
             category = str(group.iloc[0]["類別"]).strip()
-            catcode = str(CATEGORY_PRODUCT_CODE.get(category, ""))
+            catcode = str(CLOUDY_CATEGORY_PRODUCT_CODE.get(category, ""))
             if not re.fullmatch(r"\d", catcode):
                 raise ValueError(f"類別「{category}」沒有對應的1碼商品代碼。")
             seq = int(manual_sequences.get(key, working["next_sequence_by_category"].get(catcode, 1))) if seq_mode == "manual" else int(working["next_sequence_by_category"].get(catcode, 1))
@@ -1680,6 +1694,9 @@ if "ledger" not in config_bytes:
 
 vendor_map=read_lookup(config_bytes["vendor"],"vendor")
 category_map=read_lookup(config_bytes["category"],"category")
+if brand == "CLOUDY":
+    # 不需另外上傳類別對照表；同時接受9與09、7與07。
+    category_map.update({"9": "內褲", "09": "內褲", "7": "配件", "07": "配件"})
 color_map=read_color_lookup(config_bytes["color"])
 ledger=json.loads(config_bytes["ledger"].decode("utf-8"))
 ledger.setdefault("next_sequence",1)
@@ -1695,7 +1712,7 @@ if brand in ("AN", "AG", "JB", "CLOUDY"):
     width = 3 if brand == "AN" else 4
     seq_summary = "｜".join(
         f'{cat} {int(ledger["next_sequence_by_category"].get(str(code),1)):0{width}d}'
-        for cat, code in CATEGORY_PRODUCT_CODE.items()
+        for cat, code in ACTIVE_CATEGORY_PRODUCT_CODE.items()
     )
     st.success(f"{brand} 設定已自動載入｜各類別下一號：{seq_summary}")
 
@@ -2099,6 +2116,7 @@ if st.session_state.ocr_df is not None:
         season = f"{cloudy_year}{cloudy_season_digit}"
         with d: st.text_input("商品基本資料季別（自動帶入）", value=season, disabled=True)
         st.caption(f"CLOUDY 貨號：7＋商品代碼＋{str(cloudy_year)[-1]}＋{cloudy_season_digit}＋4碼流水號；各類別獨立接續，季別變更時可逐款自行設定起號。")
+        st.info("CLOUDY 類別代碼：內褲填9（貨號第2碼9）；襪子／配件填7（貨號第2碼7）。襪子與配件共用同一組流水號。")
     elif brand == "AG":
         with a: ag_period=st.radio("貨號第1碼",["春夏｜5","秋冬｜9"],horizontal=True,key="AG_period")
         ag_code_digit="5" if ag_period.startswith("春夏") else "9"
@@ -2204,7 +2222,7 @@ if st.session_state.ocr_df is not None:
     if "類別" in edited.columns:
         for cat in edited["類別"].dropna().astype(str):
             cat = cat.strip()
-            if cat in CATEGORY_PRODUCT_CODE and cat not in batch_categories:
+            if cat in ACTIVE_CATEGORY_PRODUCT_CODE and cat not in batch_categories:
                 batch_categories.append(cat)
 
     width = 3 if brand == "AN" else 4
@@ -2212,7 +2230,7 @@ if st.session_state.ocr_df is not None:
     if batch_categories:
         cols=st.columns(min(4,len(batch_categories)))
         for i,cat in enumerate(batch_categories):
-            catcode=str(CATEGORY_PRODUCT_CODE[cat])
+            catcode=str(ACTIVE_CATEGORY_PRODUCT_CODE[cat])
             next_no=int(ledger["next_sequence_by_category"].get(catcode,1))
             with cols[i % len(cols)]:
                 st.metric(f"{cat} 下一號",f"{next_no:0{width}d}")
@@ -2235,7 +2253,7 @@ if st.session_state.ocr_df is not None:
             vendor_code,original=key.split("|",1)
             style_group=edited[(edited["廠商代碼"].astype(str)==vendor_code)&(edited["原廠編號"].astype(str)==original)]
             cat=str(style_group.iloc[0]["類別"]).strip()
-            catcode=str(CATEGORY_PRODUCT_CODE.get(cat,""))
+            catcode=str(ACTIVE_CATEGORY_PRODUCT_CODE.get(cat,""))
             old=ledger.get("assignments",{}).get(key,{})
             old_code=str(old.get("prefix11" if brand=="AG" else "base8","") or "")
             old_valid=re.fullmatch(r"\d{11}",old_code) if brand=="AG" else re.fullmatch(r"\d{8}",old_code)
@@ -2367,7 +2385,7 @@ if st.session_state.ocr_df is not None:
                 width = 3 if brand == "AN" else 4
                 next_summary = "｜".join(
                     f'{cat} {int(working["next_sequence_by_category"].get(str(code),1)):0{width}d}'
-                    for cat, code in CATEGORY_PRODUCT_CODE.items()
+                    for cat, code in ACTIVE_CATEGORY_PRODUCT_CODE.items()
                     if cat in batch_categories
                 )
                 st.success(f"完成！{brand} 各類別流水號已永久保存｜{next_summary}")
