@@ -1,5 +1,5 @@
 {
-  "next_sequence": 84,
+  "next_sequence": 94,
   "assignments": {
     "981|小香風襪": {
       "base8": "77620078",
@@ -240,13 +240,23 @@
       "season_digit": "2",
       "vendor_code": "D25",
       "original": "6801"
+    },
+    "814|7360": {
+      "base8": "74620093",
+      "sequence": 93,
+      "category": "褲子",
+      "category_code": "4",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "814",
+      "original": "7360"
     }
   },
   "next_sequence_by_category": {
     "1": 28,
     "2": 1,
     "3": 1,
-    "4": 1,
+    "4": 94,
     "5": 1,
     "6": 17,
     "7": 84,
