@@ -220,6 +220,16 @@
       "season_digit": "2",
       "vendor_code": "D24",
       "original": "07700"
+    },
+    "748|B25": {
+      "base8": "76620015",
+      "sequence": 15,
+      "category": "外套",
+      "category_code": "6",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "748",
+      "original": "B25"
     }
   },
   "next_sequence_by_category": {
@@ -228,7 +238,7 @@
     "3": 1,
     "4": 1,
     "5": 1,
-    "6": 15,
+    "6": 16,
     "7": 84,
     "8": 1,
     "9": 1
