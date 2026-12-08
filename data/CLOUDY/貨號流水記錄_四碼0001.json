@@ -70,15 +70,45 @@
       "season_digit": "2",
       "vendor_code": "C91",
       "original": "000254"
+    },
+    "776|C9062": {
+      "base8": "71620020",
+      "sequence": 20,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "776",
+      "original": "C9062"
+    },
+    "776|C9098": {
+      "base8": "76620008",
+      "sequence": 8,
+      "category": "外套",
+      "category_code": "6",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "776",
+      "original": "C9098"
+    },
+    "776|C9100": {
+      "base8": "76620009",
+      "sequence": 9,
+      "category": "外套",
+      "category_code": "6",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "776",
+      "original": "C9100"
     }
   },
   "next_sequence_by_category": {
-    "1": 20,
+    "1": 21,
     "2": 1,
     "3": 1,
     "4": 1,
     "5": 1,
-    "6": 1,
+    "6": 10,
     "7": 84,
     "8": 1,
     "9": 1
