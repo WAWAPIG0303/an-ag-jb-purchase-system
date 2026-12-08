@@ -170,10 +170,20 @@
       "season_digit": "2",
       "vendor_code": "859",
       "original": "671"
+    },
+    "840|68826": {
+      "base8": "71620026",
+      "sequence": 26,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "840",
+      "original": "68826"
     }
   },
   "next_sequence_by_category": {
-    "1": 26,
+    "1": 27,
     "2": 1,
     "3": 1,
     "4": 1,
