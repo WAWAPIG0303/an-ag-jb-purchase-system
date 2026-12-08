@@ -250,10 +250,20 @@
       "season_digit": "2",
       "vendor_code": "814",
       "original": "7360"
+    },
+    "D26|J227": {
+      "base8": "71620028",
+      "sequence": 28,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "D26",
+      "original": "J227"
     }
   },
   "next_sequence_by_category": {
-    "1": 28,
+    "1": 29,
     "2": 1,
     "3": 1,
     "4": 94,
