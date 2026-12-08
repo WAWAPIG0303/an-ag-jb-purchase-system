@@ -100,15 +100,85 @@
       "season_digit": "2",
       "vendor_code": "776",
       "original": "C9100"
+    },
+    "859|J227": {
+      "base8": "71620021",
+      "sequence": 21,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "859",
+      "original": "J227"
+    },
+    "859|7291": {
+      "base8": "71620022",
+      "sequence": 22,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "859",
+      "original": "7291"
+    },
+    "859|7702": {
+      "base8": "71620023",
+      "sequence": 23,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "859",
+      "original": "7702"
+    },
+    "859|888": {
+      "base8": "76620010",
+      "sequence": 10,
+      "category": "外套",
+      "category_code": "6",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "859",
+      "original": "888"
+    },
+    "859|5610-1": {
+      "base8": "71620024",
+      "sequence": 24,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "859",
+      "original": "5610-1"
+    },
+    "859|5635": {
+      "base8": "71620025",
+      "sequence": 25,
+      "category": "上衣",
+      "category_code": "1",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "859",
+      "original": "5635"
+    },
+    "859|671": {
+      "base8": "76620011",
+      "sequence": 11,
+      "category": "外套",
+      "category_code": "6",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "859",
+      "original": "671"
     }
   },
   "next_sequence_by_category": {
-    "1": 21,
+    "1": 26,
     "2": 1,
     "3": 1,
     "4": 1,
     "5": 1,
-    "6": 10,
+    "6": 12,
     "7": 84,
     "8": 1,
     "9": 1
