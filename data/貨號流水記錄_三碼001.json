@@ -688,13 +688,21 @@
       "category_code": "7",
       "vendor_code": "981",
       "original": "小菱形花腰鍊"
+    },
+    "D27|1506": {
+      "base8": "64624018",
+      "sequence": 18,
+      "category": "褲子",
+      "category_code": "4",
+      "vendor_code": "D27",
+      "original": "1506"
     }
   },
   "next_sequence_by_category": {
     "1": 80,
     "2": 1,
     "3": 1,
-    "4": 18,
+    "4": 19,
     "5": 8,
     "6": 14,
     "7": 19,
