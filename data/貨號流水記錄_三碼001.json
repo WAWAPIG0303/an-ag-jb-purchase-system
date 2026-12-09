@@ -736,6 +736,14 @@
       "category_code": "1",
       "vendor_code": "947",
       "original": "9221"
+    },
+    "518|2085612": {
+      "base8": "66624014",
+      "sequence": 14,
+      "category": "外套",
+      "category_code": "6",
+      "vendor_code": "518",
+      "original": "2085612"
     }
   },
   "next_sequence_by_category": {
@@ -744,7 +752,7 @@
     "3": 1,
     "4": 19,
     "5": 8,
-    "6": 14,
+    "6": 15,
     "7": 19,
     "8": 1
   }
