@@ -1,5 +1,5 @@
 {
-  "next_sequence": 86,
+  "next_sequence": 87,
   "assignments": {
     "307|C-1556-1": {
       "base8": "61621016",
@@ -768,10 +768,18 @@
       "category_code": "4",
       "vendor_code": "814",
       "original": "7327"
+    },
+    "D28|9025": {
+      "base8": "61624086",
+      "sequence": 86,
+      "category": "上衣",
+      "category_code": "1",
+      "vendor_code": "D28",
+      "original": "9025"
     }
   },
   "next_sequence_by_category": {
-    "1": 86,
+    "1": 87,
     "2": 1,
     "3": 1,
     "4": 20,
