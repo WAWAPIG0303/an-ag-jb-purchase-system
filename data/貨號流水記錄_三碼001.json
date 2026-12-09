@@ -792,6 +792,14 @@
       "category_code": "1",
       "vendor_code": "D29",
       "original": "8566"
+    },
+    "231|62578": {
+      "base8": "66624015",
+      "sequence": 15,
+      "category": "外套",
+      "category_code": "6",
+      "vendor_code": "231",
+      "original": "62578"
     }
   },
   "next_sequence_by_category": {
@@ -800,7 +808,7 @@
     "3": 1,
     "4": 20,
     "5": 8,
-    "6": 15,
+    "6": 16,
     "7": 19,
     "8": 1
   }
