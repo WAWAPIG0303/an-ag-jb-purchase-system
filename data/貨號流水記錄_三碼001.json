@@ -720,6 +720,14 @@
       "category_code": "1",
       "vendor_code": "418",
       "original": "9923"
+    },
+    "D26|D890-1": {
+      "base8": "66624010",
+      "sequence": 10,
+      "category": "外套",
+      "category_code": "6",
+      "vendor_code": "D26",
+      "original": "D890-1"
     }
   },
   "next_sequence_by_category": {
