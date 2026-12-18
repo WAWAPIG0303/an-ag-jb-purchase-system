@@ -260,6 +260,16 @@
       "season_digit": "2",
       "vendor_code": "D26",
       "original": "J227"
+    },
+    "981|聖誕襪禮盒": {
+      "base8": "77620084",
+      "sequence": 84,
+      "category": "配件",
+      "category_code": "7",
+      "year": "2026",
+      "season_digit": "2",
+      "vendor_code": "981",
+      "original": "聖誕襪禮盒"
     }
   },
   "next_sequence_by_category": {
@@ -269,7 +279,7 @@
     "4": 94,
     "5": 1,
     "6": 17,
-    "7": 84,
+    "7": 85,
     "8": 1,
     "9": 1
   }
